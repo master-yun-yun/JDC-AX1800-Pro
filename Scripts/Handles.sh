@@ -17,6 +17,15 @@ if [ -f "$SUNPANEL_MAKEFILE" ] &&
 fi
 # 以上修正 SunPanel 官方发布包文件名：资产名不包含 musl #
 
+# 修正 SunPanel 官方发布包文件名：资产名不包含 musl=======2026.12.21======= #
+SUNPANEL_MAKEFILE="$PKG_PATH/sunpanel/Makefile"
+if [ -f "$SUNPANEL_MAKEFILE" ] &&
+	grep -Fq '_linux_musl_' "$SUNPANEL_MAKEFILE"; then
+	sed -i 's/_linux_musl_/_linux_/' "$SUNPANEL_MAKEFILE"
+	echo "sunpanel source filename has been fixed!"
+fi
+# 修正 SunPanel 官方发布包文件名：资产名不包含 musl=======2026.12.21======= #
+
 #预置HomeProxy数据
 HP_DIR="$(find "$PKG_PATH" -maxdepth 1 -type d -name '*homeproxy*' -print -quit)"
 if [ -n "$HP_DIR" ]; then
